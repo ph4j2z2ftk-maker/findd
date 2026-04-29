@@ -2,75 +2,75 @@
 <html>
 <head>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find - Home</title>
     <style>
         body { 
             font-family: 'Arial Rounded MT Bold', sans-serif; 
             background-color: #B5C9EB; 
-            display: flex; 
-            flex-direction: column; 
-            justify-content: center; 
-            align-items: center; 
-            height: 100vh; 
             margin: 0; 
+            display: flex; 
+            flex-direction: column;
+            align-items: center; 
+            justify-content: center;
+            height: 100vh;
         }
-
-        /* Displays the school at the top */
-        .school-tag {
-            position: absolute;
-            top: 30px;
-            background: white;
-            padding: 8px 20px;
-            border-radius: 20px;
-            color: #0D2451;
-            font-weight: bold;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-        }
-
-        /* The big blue buttons from your sketch */
-        .btn { 
-            display: block; 
-            width: 280px; 
-            padding: 25px; 
-            margin: 15px; 
-            border-radius: 60px; 
-            border: none; 
-            font-size: 36px; 
-            font-weight: bold; 
-            color: white; 
-            background-color: #0D2451; 
-            text-decoration: none; 
+        .header {
             text-align: center;
-            box-shadow: 0 8px 15px rgba(13, 36, 81, 0.3);
-            transition: transform 0.2s;
+            margin-bottom: 50px;
         }
-
-        .btn:hover { 
-            transform: scale(1.05); 
-            background-color: #1a3a7a; 
+        .school-tag {
+            background: white;
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #2D58B5;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
         }
-
-        .change-school {
-            margin-top: 20px;
+        h1 { color: #0D2451; font-size: 60px; margin-top: 30px; }
+        
+        .main-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            width: 90%;
+            max-width: 800px;
+        }
+        .menu-btn {
+            background: white;
             color: #0D2451;
-            text-decoration: underline;
-            font-size: 14px;
-            cursor: pointer;
+            text-decoration: none;
+            padding: 60px;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 40px;
+            font-weight: bold;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+        .menu-btn:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
+        .found-btn { background-color: #0D2451; color: white; }
+        
+        .reset-link {
+            margin-top: 40px;
+            color: #0D2451;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: bold;
+            opacity: 0.7;
         }
     </style>
 </head>
 <body>
-
-    <div class="school-tag">
-        📍 {{ school }}
+    <div class="header">
+        <span class="school-tag">📍 {{ school }}</span>
+    </div>
+    
+    <div class="main-menu">
+        <a href="/upload" class="menu-btn found-btn">I FOUND SOMETHING</a>
+        <a href="/browse" class="menu-btn">I LOST SOMETHING</a>
     </div>
 
-    <a href="/browse" class="btn">LOST</a>
-    <a href="/upload" class="btn">FOUND</a>
-
-    <a href="/set_school_manual" class="change-school">
-    Switch School
-
-    </a>
-
+    <a href="/set_school_manual" class="reset-link">Change School</a>
 </body>
 </html>

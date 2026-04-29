@@ -1,29 +1,66 @@
 <!DOCTYPE html>
 <html>
 <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find - Select School</title>
     <style>
-        body { font-family: sans-serif; background-color: #B5C9EB; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
-        .card { background: white; padding: 40px; border-radius: 30px; text-align: center; width: 300px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
-        select { width: 100%; padding: 15px; border-radius: 15px; border: 1px solid #ddd; margin: 20px 0; font-size: 16px; }
-        .btn { background: #0D2451; color: white; border: none; width: 100%; padding: 15px; border-radius: 15px; font-weight: bold; cursor: pointer; }
+        body { 
+            font-family: 'Arial Rounded MT Bold', sans-serif; 
+            background-color: #B5C9EB; 
+            margin: 0; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+        }
+        .container {
+            background: white;
+            padding: 60px;
+            border-radius: 50px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            text-align: center;
+            width: 90%;
+            max-width: 800px;
+        }
+        h1 { color: #0D2451; font-size: 48px; margin-bottom: 40px; }
+        select {
+            width: 100%;
+            padding: 25px;
+            font-size: 24px;
+            border-radius: 20px;
+            border: 3px solid #eee;
+            margin-bottom: 40px;
+            font-family: inherit;
+            background-color: #fcfcfc;
+        }
+        button {
+            width: 100%;
+            background-color: #0D2451;
+            color: white;
+            border: none;
+            padding: 30px;
+            border-radius: 60px;
+            font-size: 32px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        button:hover { transform: scale(1.02); background-color: #1a3a7a; }
     </style>
 </head>
 <body>
-    <div class="card">
-        <h2 style="color: #0D2451;">WELCOME</h2>
-        <p>Select your University to enter the Lost & Found</p>
+    <div class="container">
+        <h1>Where are you?</h1>
         <form action="/set_school" method="post">
-            <select name="school" required>
-                <option value="" disabled selected>Choose your School in Astana...</option>
-                <option value="Quantum Tech">Quantum Tech</option>
-                <option value="Quantum Stem">Quantum Stem School</option>
-                <option value="Riviera">Riviera International School</option>
-                <option value="Nazarbayev University">Nazarbayev University (NU)</option>
-                <option value="Haileybury">Haileybury Astana</option>
-                <option value="AIS">Astana International School (AIS)</option>
-                <option value="Other">Other School</option>
+            <select name="school">
+                <option>Quantum Tech</option>
+                <option>Quantum Stem School</option>
+                <option>Riviera International School</option>
+                <option>Nazarbayev University</option>
+                <option>Haileybury Astana</option>
+                <option>Astana International School</option>
             </select>
-            <button type="submit" class="btn">ENTER</button>
+            <button type="submit">ENTER CAMPUS</button>
         </form>
     </div>
 </body>
