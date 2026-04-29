@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { 
+            font-family: 'Arial Rounded MT Bold', sans-serif; 
+            background-color: #B5C9EB; 
+            margin: 0; 
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .header {
+            text-align: center;
+            color: #0D2451;
+            margin-bottom: 20px;
+            width: 100%;
+            max-width: 500px;
+        }
+        .school-badge {
+            background: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            display: inline-block;
+            margin-bottom: 10px;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        .feed {
+            width: 100%;
+            max-width: 500px;
+        }
+        .item-card {
+            background: white;
+            border-radius: 30px;
+            padding: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+        }
+        .item-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 20px;
+            margin-bottom: 15px;
+        }
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 0 5px;
+        }
+        .title {
+            font-size: 22px;
+            color: #0D2451;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .category-tag {
+            background: #2D58B5;
+            color: white;
+            padding: 6px 15px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .contact-box {
+            background: #f0f4ff;
+            border-radius: 15px;
+            padding: 12px;
+            margin-top: 15px;
+            border: 1px solid #d0daff;
+        }
+        .contact-label {
+            font-size: 11px;
+            color: #2D58B5;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: bold;
+        }
+        .contact-value {
+            font-size: 16px;
+            color: #0D2451;
+            word-break: break-all;
+        }
+        .back-link {
+            align-self: flex-start;
+            color: #0D2451;
+            text-decoration: none;
+            font-weight: bold;
+            margin-bottom: 20px;
+            background: white;
+            padding: 8px 15px;
+            border-radius: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="/" class="back-link">← Back</a>
+
+    <div class="header">
+        <div class="school-badge">📍 {{ school }}</div>
+        <h1 style="margin: 10px 0;">Campus Feed</h1>
+    </div>
+
+    <div class="feed">
+        {% for item in items %}
+        <div class="item-card">
+            {% if item[5] %}
+                <img src="{{ url_for('static', filename='uploads/' + item[5]) }}" class="item-img">
+            {% else %}
+                <div style="height: 120px; background: #f8f9fa; border-radius: 20px; display: flex; align-items: center; justify-content: center; margin-bottom: 15px; color: #ccc; border: 2px dashed #eee;">
+                    No Photo
+                </div>
+            {% endif %}
+
+            <div class="info-row">
+                <div>
+                    <div class="title">{{ item[3] }}</div>
+                    <div style="color: #4CAF50; font-weight: bold; font-size: 14px;">Status: {{ item[1] }}</div>
+                </div>
+                <div class="category-tag">{{ item[2] }}</div>
+            </div>
+
+            <div class="contact-box">
+                <div class="contact-label">Contact Finder</div>
+                <div class="contact-value">{{ item[6] if item[6] else "No contact provided" }}</div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+</body>
+</html>

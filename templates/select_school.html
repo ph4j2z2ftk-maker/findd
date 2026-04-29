@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { font-family: sans-serif; background-color: #B5C9EB; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .card { background: white; padding: 40px; border-radius: 30px; text-align: center; width: 300px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        select { width: 100%; padding: 15px; border-radius: 15px; border: 1px solid #ddd; margin: 20px 0; font-size: 16px; }
+        .btn { background: #0D2451; color: white; border: none; width: 100%; padding: 15px; border-radius: 15px; font-weight: bold; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2 style="color: #0D2451;">WELCOME</h2>
+        <p>Select your University to enter the Lost & Found</p>
+        <form action="/set_school" method="post">
+            <select name="school" required>
+                <option value="" disabled selected>Choose your School in Astana...</option>
+                <option value="Quantum Tech">Quantum Tech</option>
+                <option value="Quantum Stem">Quantum Stem School</option>
+                <option value="Riviera">Riviera International School</option>
+                <option value="Nazarbayev University">Nazarbayev University (NU)</option>
+                <option value="Haileybury">Haileybury Astana</option>
+                <option value="AIS">Astana International School (AIS)</option>
+                <option value="Other">Other School</option>
+            </select>
+            <button type="submit" class="btn">ENTER</button>
+        </form>
+    </div>
+</body>
+</html>
